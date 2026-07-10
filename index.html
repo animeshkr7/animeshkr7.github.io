@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">   
+   
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+ 
+     <!-- Site Metas -->
+    <title>Animesh Kumar Singh - AI & ML Consultant</title>  
+    <meta name="keywords" content="Machine Learning, AI, Portfolio, Consultant, Engineer">
+    <meta name="description" content="Portfolio of Animesh Kumar Singh, AI & ML Consultant">
+    <meta name="author" content="Animesh Kumar Singh">
+
+    <!-- Site Icons -->
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/custom.css">
+	<script src="js/modernizr.js"></script> <!-- Modernizr -->
+
+    <!-- DARK MODE OVERRIDES -->
+    <style>
+        body, .section.wb, .section.lb, #contact.section.db {
+            background-color: #111827 !important;
+            color: #d1d5db !important;
+        }
+        .section.lb {
+            background-color: #1f2937 !important;
+        }
+        h1, h2, h3, h4, h5, h6, .section-title h3, .services-inner-box h2 {
+            color: #ffffff !important;
+        }
+        p, .section-title p, .services-inner-box p, .lead {
+            color: #9ca3af !important;
+        }
+        .services-inner-box {
+            background: #111827 !important;
+            border: 1px solid #374151;
+            border-radius: 8px;
+        }
+        .navbar-dark {
+            background: #111827 !important;
+            border-bottom: 1px solid #374151 !important;
+        }
+        .navbar-dark .navbar-nav .nav-link {
+            color: #d1d5db !important;
+        }
+        .navbar-dark .navbar-nav .nav-link:hover, .navbar-dark .navbar-nav .nav-link.active {
+            color: #ffffff !important;
+        }
+        .gallery-menu .button-group button {
+            background-color: #1f2937 !important;
+            border: 1px solid #374151 !important;
+            color: #d1d5db !important;
+        }
+        .gallery-menu .button-group button.active {
+            background-color: #1a202c !important;
+            color: #ffffff !important;
+        }
+        .timeline {
+            position: relative;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(to bottom, #10b981 0%, #374151 15%, #374151 100%);
+            top: 0;
+            bottom: 0;
+            left: 30px;
+            border-radius: 4px;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-left: 70px;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background-color: #111827;
+            border: 2px solid #10b981;
+            top: 6px;
+            left: 23px;
+            border-radius: 50%;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+        .timeline-item:hover::after {
+            background-color: #10b981;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+        }
+        .timeline-content {
+            background: #161f2d;
+            border: 1px solid #1f2937;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        .timeline-content:hover {
+            transform: translateY(-3px);
+            border-color: #374151;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+        .timeline-date {
+            display: inline-block;
+            background: transparent;
+            color: #10b981;
+            padding: 0;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .snip1401 {
+            background-color: #1f2937 !important;
+            border-radius: 8px;
+        }
+        .snip1401 figcaption h3 {
+            color: #ffffff !important;
+        }
+        .form-control {
+            background-color: #1f2937 !important;
+            border: 1px solid #374151 !important;
+            color: #ffffff !important;
+        }
+        .footer-distributed {
+            background-color: #111827 !important;
+            border-top: 1px solid #374151;
+        }
+        .section-title {
+            margin-bottom: 60px;
+            padding: 0;
+        }
+        .section-title h3 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title h3::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -10px;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 4px;
+            background: linear-gradient(90deg, #10b981, transparent);
+            border-radius: 2px;
+        }
+        .section-title p {
+            color: #9ca3af;
+            font-size: 18px;
+            margin-bottom: 0;
+        }
+        /* Modal Overrides */
+        
+        .modal-content {
+            background-color: #161f2d;
+            border: 1px solid #374151;
+            color: #d1d5db;
+        }
+        .modal-header {
+            border-bottom: 1px solid #374151;
+        }
+        .modal-title {
+            color: #fff;
+            font-weight: 700;
+        }
+        .modal-footer {
+            border-top: 1px solid #374151;
+        }
+        .close {
+            color: #fff;
+            text-shadow: none;
+            opacity: 0.8;
+        }
+        .close:hover {
+            color: #10b981;
+            opacity: 1;
+        }
+
+        /* Gallery Project Overrides - Always visible bottom text */
+        .gallery-single {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 1px solid #374151;
+        }
+        .gallery-single .text-hover {
+            position: absolute !important;
+            bottom: 0 !important;
+            top: auto !important;
+            left: 0;
+            width: 100%;
+            padding: 30px 15px 15px 15px !important;
+            background: linear-gradient(to top, rgba(17, 24, 39, 0.95) 0%, rgba(17, 24, 39, 0.8) 50%, transparent 100%) !important;
+            z-index: 2;
+            transition: all 0.3s ease;
+            text-align: left !important;
+            opacity: 1 !important;
+            transform: none !important;
+        }
+        .gallery-single .text-hover h3 {
+            color: #fff !important;
+            font-size: 18px !important;
+            margin: 0 0 5px 0 !important;
+            font-weight: 700 !important;
+            transform: none !important;
+            opacity: 1 !important;
+        }
+        .gallery-single .text-hover h4 {
+            color: #10b981 !important;
+            font-size: 13px !important;
+            margin: 0 !important;
+            font-weight: 500 !important;
+            transform: none !important;
+            opacity: 1 !important;
+        }
+        
+        .gallery-single .img-overlay {
+            background: rgba(17, 24, 39, 0.7) !important;
+            z-index: 1;
+        }
+        
+        .gallery-single:hover .text-hover {
+            padding-bottom: 25px !important;
+            background: linear-gradient(to top, rgba(17, 24, 39, 1) 0%, rgba(17, 24, 39, 0.9) 100%) !important;
+        }
+        
+        .gallery-single .img-overlay a {
+            position: relative;
+            z-index: 3;
+        }
+
+        /* Floating Avatar Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating-avatar {
+            animation: float 4s ease-in-out infinite;
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
+            border: 4px solid #10b981;
+            object-fit: cover;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            display: block;
+        }
+    </style>
+
+</head>
+<body id="page-top" class="politics_version">
+
+    <!-- LOADER -->
+    <div id="preloader">
+        <div class="loader">
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+		</div>
+    </div>
+	
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+      <div class="container">
+        <a class="navbar-brand js-scroll-trigger" href="#page-top">
+			<h2 style="color: white; font-weight: bold; margin: 0;">Animesh.</h2>
+		</a>
+        <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+          Menu
+          <i class="fa fa-bars"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+          <ul class="navbar-nav text-uppercase ml-auto">
+            <li class="nav-item">
+              <a class="nav-link js-scroll-trigger active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link js-scroll-trigger" href="#testimonials">Testimonials</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link js-scroll-trigger" href="#experience">Experience</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link js-scroll-trigger" href="#services">Expertise</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link js-scroll-trigger" href="#portfolio">Projects</a>
+            </li>
+			<li class="nav-item">
+              <a class="nav-link js-scroll-trigger" href="#education">Education</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link js-scroll-trigger" href="#about">About</a>
+            </li>
+			<li class="nav-item">
+              <a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+	
+	<style>
+		.hero-section {
+			background: radial-gradient(circle at center, rgba(16, 185, 129, 0.1) 0%, #111827 80%);
+			min-height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+			position: relative;
+			border-bottom: 1px solid #374151;
+            overflow: hidden;
+		}
+        .hero-content-wrapper {
+            width: 100%;
+            transform-origin: center center;
+            will-change: transform, opacity;
+        }
+		.hero-title {
+			font-weight: 800;
+			font-size: 6rem;
+			line-height: 1.1;
+			margin-bottom: 20px;
+			background: linear-gradient(90deg, #ffffff, #10b981);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+		.hero-subtitle {
+			font-size: 1.5rem;
+			color: #9ca3af;
+			margin-bottom: 40px;
+			letter-spacing: 2px;
+			text-transform: uppercase;
+		}
+		.btn-primary-custom {
+			background: #10b981;
+			color: #ffffff !important;
+			padding: 16px 36px;
+			border-radius: 30px;
+			font-weight: 600;
+			letter-spacing: 1px;
+			text-transform: uppercase;
+			border: 2px solid #10b981;
+			transition: all 0.3s ease;
+			display: inline-block;
+			margin-right: 15px;
+            margin-bottom: 15px;
+		}
+		.btn-primary-custom:hover {
+			background: transparent;
+			color: #10b981 !important;
+            text-decoration: none;
+		}
+		.btn-secondary-custom {
+			background: transparent;
+			color: #d1d5db !important;
+			padding: 16px 36px;
+			border-radius: 30px;
+			font-weight: 600;
+			letter-spacing: 1px;
+			text-transform: uppercase;
+			border: 2px solid #374151;
+			transition: all 0.3s ease;
+			display: inline-block;
+            margin-bottom: 15px;
+		}
+		.btn-secondary-custom:hover {
+			border-color: #d1d5db;
+			color: #ffffff !important;
+            text-decoration: none;
+		}
+        @media (max-width: 991px) {
+            .hero-title { font-size: 4rem; }
+        }
+        @media (max-width: 576px) {
+            .hero-title { font-size: 3rem; }
+        }
+	</style>
+	
+	<div id="home" class="hero-section">
+		<div class="container hero-content-wrapper" id="hero-dynamic-content">
+			<h1 class="hero-title">Animesh Kumar Singh</h1>
+			<p class="hero-subtitle">Strategic AI &amp; ML Consultant</p>
+			<div>
+				<a href="data/Animesh_Resume.pdf" target="_blank" class="btn-primary-custom"><i class="fa fa-file-pdf-o"></i> Download Resume</a>
+				<a href="#portfolio" class="btn-secondary-custom js-scroll-trigger">View Projects</a>
+			</div>
+			<div style="margin-top: 40px; font-size: 32px;">
+				<a href="https://github.com/animeshkr7" target="_blank" style="color: #9ca3af; margin: 0 15px; transition: color 0.3s ease;" onmouseover="this.style.color='#10b981'" onmouseout="this.style.color='#9ca3af'"><i class="fa fa-github"></i></a>
+				<a href="https://linkedin.com/in/animeshkr7" target="_blank" style="color: #9ca3af; margin: 0 15px; transition: color 0.3s ease;" onmouseover="this.style.color='#10b981'" onmouseout="this.style.color='#9ca3af'"><i class="fa fa-linkedin"></i></a>
+			</div>
+		</div>
+	</div>
+
+	 <div id="testimonials" class="section lb" style="background-color: #1f2937; padding: 80px 0;">
+        <div class="container">
+            <div class="section-title text-center">
+                <h3>Testimonials</h3>
+                <p>Recognition for outstanding performance and contributions.</p>
+            </div>
+
+            <div class="row align-items-center">
+                <!-- Text Quote Column -->
+                <div class="col-lg-6 col-md-12" style="margin-bottom: 30px;">
+                    <div style="background: #111827; border-left: 4px solid #10b981; border-radius: 12px; padding: 40px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);">
+                        <i class="fa fa-quote-left" style="font-size: 32px; color: #374151; margin-bottom: 20px; display: block;"></i>
+                        <h3 style="margin-top: 0; color: #ffffff; font-size: 24px; margin-bottom: 15px;">Star Performer - Q2 2026</h3>
+                        <p style="color: #d1d5db; font-size: 16px; font-style: italic; line-height: 1.8; margin-bottom: 25px;">"Animesh Singh made consistent contributions across EU PR, Customer360, and FacctList during the quarter. He took ownership of complex work such as Name Engine 2... His ability to work through changing requirements, collaborate with team members, and steadily deliver across multiple initiatives stood out."</p>
+                        
+                        <div class="d-flex align-items-center">
+                            <div>
+                                <h4 style="margin: 0; color: #ffffff; font-size: 18px; font-weight: bold; margin-bottom: 8px;">Gaurav Singh</h4>
+                                <div style="font-size: 14px; letter-spacing: 0.5px; line-height: 1.6;">
+                                    <span style="color: #10b981; font-weight: bold; text-transform: uppercase; font-size: 12px;">Current</span> 
+                                    <span style="color: #ffffff; margin-left: 5px;">Principal AI Architect, Microsoft</span>
+                                    <br>
+                                    <span style="color: #9ca3af; font-weight: bold; text-transform: uppercase; font-size: 12px;">Former</span> 
+                                    <span style="color: #d1d5db; margin-left: 11px;">Manager, Facctum</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Images Column -->
+                <div class="col-lg-6 col-md-12">
+                    <div class="row">
+                        <div class="col-sm-6" style="margin-bottom: 15px;">
+                            <a href="data/images/Animesh%20Kumar%20Singh.jpg" data-rel="prettyPhoto[testi]" title="Star Performer Certificate">
+                                <img src="data/images/Animesh%20Kumar%20Singh.jpg" alt="Star Performer Certificate" class="img-fluid" style="border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5); border: 1px solid #374151; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.9) contrast(1.1); transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+                            </a>
+                        </div>
+                        <div class="col-sm-6" style="margin-bottom: 15px;">
+                            <a href="data/images/IMG_20260709_093127515_HDR.jpg" data-rel="prettyPhoto[testi]" title="Star Performer Board">
+                                <img src="data/images/IMG_20260709_093127515_HDR.jpg" alt="Star Performer Board" class="img-fluid" style="border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5); border: 1px solid #374151; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.9) contrast(1.1); transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+	 <div id="experience" class="section wb">
+        <div class="container">
+            <div class="section-title text-center">
+                <h3>Work Experience</h3>
+                <p>Professional timeline of strategic implementations and engineering.</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-12 col-md-12">
+                    
+                    <div class="timeline">
+                        <!-- Experience 1 -->
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <span class="timeline-date">Sept 2025 - Present</span>
+                                <h3 style="margin-top: 0; color: #ffffff; font-size: 22px;">Associate ML Engineer</h3>
+                                <h4 style="color: #9ca3af; font-size: 16px; margin-bottom: 20px; font-weight: normal;"><i class="fa fa-building-o" style="color: #9ca3af; margin-right: 5px;"></i> Facctum | Pune</h4>
+                                <ul style="color: #d1d5db; padding-left: 20px; list-style-type: disc; line-height: 1.8;">
+                                    <li style="margin-bottom: 10px;"><strong>Sanctions Press Release Extraction System:</strong> Integrated large language models to extract critical regulatory entities from complex HTML/PDF press releases, mapping raw data to a Common Data Format. Delivered an audit-ready, delta-tracking compliance system that <strong style="color: #fff;">improved data extraction accuracy by 83%</strong> and <strong style="color: #fff;">accelerated downstream regulatory SLAs to Banks by 94%</strong>.</li>
+                                    <li><strong>Trade Goods Screener:</strong> Engineered an end-to-end intelligent Trade Goods Screener using LangGraph and Bedrock’s Claude Opus Model, enabling HS-code classification, sanctions/license screening, risk scoring, and case routing. Built an orchestration layer <strong style="color: #fff;">reducing manual review time by 70%</strong>.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Experience 2 -->
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <span class="timeline-date">Jan 2025 - July 2025</span>
+                                <h3 style="margin-top: 0; color: #ffffff; font-size: 22px;">SDE Intern</h3>
+                                <h4 style="color: #9ca3af; font-size: 16px; margin-bottom: 20px; font-weight: normal;"><i class="fa fa-building-o" style="color: #9ca3af; margin-right: 5px;"></i> Volkswagen (VGDS - India) | Pune</h4>
+                                <ul style="color: #d1d5db; padding-left: 20px; list-style-type: disc; line-height: 1.8;">
+                                    <li style="margin-bottom: 10px;"><strong>Agentic Service Center Automation:</strong> Designed an intelligent workflow for service centers using CrewAI and Llama-3B. Enabled autonomous task routing, <strong style="color: #fff;">reducing service resolution time by 45%</strong> by eliminating manual coordination bottlenecks.</li>
+                                    <li><strong>Hybrid Chatbot System:</strong> Engineered a hybrid recommendation model integrating LLama 3.1 with a dynamic RAG retrieval mechanism for real-time, in-vehicle assistance, <strong style="color: #fff;">achieving a 28% improvement in Mean Reciprocal Rank (MRR)</strong> for Point-of-Interest suggestions.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Experience 3 -->
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <span class="timeline-date">Nov 2024 - Jan 2025</span>
+                                <h3 style="margin-top: 0; color: #ffffff; font-size: 22px;">Machine Learning Engineer Intern</h3>
+                                <h4 style="color: #9ca3af; font-size: 16px; margin-bottom: 20px; font-weight: normal;"><i class="fa fa-building-o" style="color: #9ca3af; margin-right: 5px;"></i> Medecro AI</h4>
+                                <ul style="color: #d1d5db; padding-left: 20px; list-style-type: disc; line-height: 1.8;">
+                                    <li><strong>Dental YOLOv8 Object Detector:</strong> Developed an object detection model on Medecro.ai’s annotated dental X-ray set (10k+ images). <strong style="color: #fff;">Achieved mAP@0.5 0.92</strong>, and <strong style="color: #fff;">25% model size reduction</strong> via structured pruning & 8-bit quantization, deployed as an endpoint for real-time chairside diagnostics.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+	
+    <div id="services" class="section wb">
+        <div class="container">
+            <div class="section-title text-center">
+                <h3>Consulting Expertise & Skills</h3>
+                <p>Architecting and deploying intelligent systems tailored for scalability.</p>
+            </div>
+
+            <div class="row">
+				<div class="col-md-4">
+                    <div class="services-inner-box">
+						<div class="ser-icon">
+							<i class="flaticon-idea-1"></i>
+						</div>
+						<h2>Agentic AI & LLMs</h2>
+						<p>LangGraph, CrewAI, OpenAI, Claude, Bedrock. Building multi-agent orchestrations with tool-augmented workflows.</p>
+					</div>
+                </div>
+				<div class="col-md-4">
+                    <div class="services-inner-box">
+						<div class="ser-icon">
+							<i class="flaticon-discuss-issue"></i>
+						</div>
+						<h2>Predictive Modeling</h2>
+						<p>XGBoost, Random Forest, PyTorch, Scikit-learn. Designing highly accurate risk assessment and recommendation engines.</p>
+					</div>
+                </div>
+				<div class="col-md-4">
+                    <div class="services-inner-box">
+						<div class="ser-icon">
+							<i class="flaticon-idea"></i>
+						</div>
+						<h2>Computer Vision</h2>
+						<p>YOLOv8, 8-bit Quantization, Model Pruning. Deploying lightweight object detectors for real-time diagnostics.</p>
+					</div>
+                </div>
+				<div class="col-md-4">
+                    <div class="services-inner-box">
+						<div class="ser-icon">
+							<i class="flaticon-seo"></i>
+						</div>
+						<h2>Data Strategy & RAG</h2>
+						<p>FAISS, ChromaDB, Pinecone. Engineering hybrid dense/sparse retrieval mechanisms for contextual LLM grounding.</p>
+					</div>
+                </div>
+                <div class="col-md-4">
+                    <div class="services-inner-box">
+						<div class="ser-icon">
+							<i class="flaticon-development"></i>
+						</div>
+						<h2>Cloud & MLOps</h2>
+						<p>AWS (SageMaker, Bedrock), Docker. Structuring CI/CD pipelines and optimized inference endpoints.</p>
+					</div>
+                </div>
+				<div class="col-md-4">
+                    <div class="services-inner-box">
+						<div class="ser-icon">
+							<i class="flaticon-process"></i>
+						</div>
+						<h2>Backend Architecture</h2>
+						<p>Python, FastAPI, PostgreSQL. Building robust, secure microservices to power AI applications.</p>
+					</div>
+                </div>
+            </div>
+        </div>
+    </div>
+	
+	<div id="portfolio" class="section lb">
+		<div class="container">
+			<div class="section-title text-center">
+                <h3>Implemented Solutions</h3>
+                <p>A selection of strategic AI projects and enterprise implementations.</p>
+            </div>
+			
+			<div class="gallery-menu text-center row">
+				<div class="col-md-12">
+					<div class="button-group filter-button-group">
+						<button class="btn-new from-middle animated active" data-filter="*">All</button>
+						<button class="btn-new from-middle animated" data-filter=".gal_a">Agentic/LLM</button>
+						<button class="btn-new from-middle animated" data-filter=".gal_b">Predictive/Data</button>
+						<button class="btn-new from-middle animated" data-filter=".gal_c">Computer Vision</button>
+					</div>
+				</div>
+			</div>
+			
+			<div class="gallery-list row">
+				<div class="col-md-4 col-sm-6 gallery-grid gal_a">
+					<div class="gallery-single spi-hr fix hover">
+						<img src="uploads/proj1.png" class="img-fluid" alt="Image">
+						<div class="text-hover">
+							<h3>AI Cold Mail Generator</h3>
+							<h4>LLaMA & ChromaDB Pipeline</h4>
+						</div>
+						<div class="img-overlay">
+							<a href="#" data-toggle="modal" data-target="#caseStudy1" class="hoverbutton global-radius"><i class="fa fa-search"></i></a>
+						</div>
+					</div>
+				</div>
+				
+				<div class="col-md-4 col-sm-6 gallery-grid gal_a">
+					<div class="gallery-single spi-hr fix">
+						<img src="uploads/proj2.png" class="img-fluid" alt="Image">
+						<div class="text-hover">
+							<h3>LLaMA8B Fine-Tuning</h3>
+							<h4>Domain Adaptation with LoRA</h4>
+						</div>
+						<div class="img-overlay">
+							<a href="https://github.com/animeshkr7" target="_blank" class="hoverbutton global-radius"><i class="fa fa-github"></i></a>
+						</div>
+					</div>
+				</div>
+				
+				<div class="col-md-4 col-sm-6 gallery-grid gal_b">
+					<div class="gallery-single spi-hr fix">
+						<img src="uploads/proj3.png" class="img-fluid" alt="Image">
+						<div class="text-hover">
+							<h3>Credit Risk Engine</h3>
+							<h4>XGBoost & Feature Engineering</h4>
+						</div>
+						<div class="img-overlay">
+							<a href="https://github.com/animeshkr7" target="_blank" class="hoverbutton global-radius"><i class="fa fa-github"></i></a>
+						</div>
+					</div>
+				</div>
+				
+				<div class="col-md-4 col-sm-6 gallery-grid gal_a">
+					<div class="gallery-single spi-hr fix">
+						<img src="uploads/proj4.png" class="img-fluid" alt="Image">
+						<div class="text-hover">
+							<h3>Trade Goods Screener</h3>
+							<h4>LangGraph & Bedrock Claude</h4>
+						</div>
+						<div class="img-overlay">
+							<a href="#" data-toggle="modal" data-target="#caseStudy2" class="hoverbutton global-radius"><i class="fa fa-search"></i></a>
+						</div>
+					</div>
+				</div>
+				
+				<div class="col-md-4 col-sm-6 gallery-grid gal_a">
+					<div class="gallery-single spi-hr fix">
+						<img src="uploads/proj5.png" class="img-fluid" alt="Image">
+						<div class="text-hover">
+							<h3>Service Center Auto</h3>
+							<h4>CrewAI Multi-Agent Orchestration</h4>
+						</div>
+						<div class="img-overlay">
+							<a href="https://github.com/animeshkr7" target="_blank" class="hoverbutton global-radius"><i class="fa fa-github"></i></a>
+						</div>
+					</div>
+				</div>
+				
+				<div class="col-md-4 col-sm-6 gallery-grid gal_c">
+					<div class="gallery-single spi-hr fix">
+						<img src="uploads/proj6.png" class="img-fluid" alt="Image">
+						<div class="text-hover">
+							<h3>Dental YOLOv8</h3>
+							<h4>Object Detector for X-Rays</h4>
+						</div>
+						<div class="img-overlay">
+							<a href="https://github.com/animeshkr7" target="_blank" class="hoverbutton global-radius"><i class="fa fa-github"></i></a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<div id="education" class="section wb">
+		<div class="container">
+			<div class="section-title text-center">
+                <h3>Education & Achievements</h3>
+            </div>
+			
+			<div class="row" style="justify-content: center;">
+				<div class="col-md-4 col-sm-6 col-lg-4">
+					<figure class="snip1401">
+						<img src="uploads/edu.png" alt="" style="filter: brightness(0.6);" />
+						<figcaption>
+							<h3>Silicon University</h3>
+							<p>B.Tech Computer Science and Engineering.</p>
+							<ul>
+                                <li>2021 - 2025</li>
+                                <li>CGPA - 8.02</li>
+                            </ul>
+						</figcaption>
+						<i class="fa fa-graduation-cap"></i>
+						<a href="#"></a>
+					</figure>
+				</div>
+				<div class="col-md-4 col-sm-6 col-lg-4">
+					<figure class="snip1401 hover">
+						<img src="uploads/vw_trophy.png" alt="" style="filter: brightness(0.6);" />
+						<figcaption>
+							<h3>VW imobilothon 4.0</h3>
+							<p>Recognized for outstanding competition performance in automotive AI solutions.</p>
+							<ul>
+                                <li>TOP 5</li>
+                            </ul>
+						</figcaption>
+						<i class="fa fa-trophy"></i>
+						<a href="#"></a>
+					</figure>
+				</div>
+			</div>
+		</div>
+	</div>
+
+    <div id="about" class="section lb">
+        <div class="container">
+            <div class="section-title text-center">
+                <h3>About Animesh.</h3>
+                <p>AI-ML Consultant and Engineer.</p>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="message-box">                        
+                        <p>I am an AI-ML Consultant and ML Engineer focused on delivering high-impact, scalable artificial intelligence solutions to modern businesses. My expertise lies in designing agentic AI systems, optimizing large language models, and developing robust computer vision architectures.</p>
+						
+						<div style="background: #111827; padding: 15px; border-radius: 8px; border: 1px solid #374151; margin-bottom: 20px;">
+							<h4 style="color: #10b981; font-size: 14px; text-transform: uppercase; margin-bottom: 10px; font-weight: bold;">Core Tech Stack</h4>
+							<p style="color: #d1d5db; font-size: 15px; margin: 0; font-family: monospace;">Python | PyTorch | LangGraph | CrewAI | HuggingFace | AWS | Docker | PostgreSQL</p>
+						</div>
+
+						<p>I specialize in translating complex business requirements into strategic AI deployments. Whether it's architecting a multi-agent orchestration layer to reduce operational bottlenecks by 70%, or fine-tuning quantized LLMs for domain-specific tasks, my goal is to drive measurable business value through cutting-edge technology.</p>
+						<p>I partner with teams to navigate the rapidly evolving AI landscape, ensuring intelligent systems are not only innovative but secure, scalable, and audit-ready.</p>
+						
+						<ul style="margin-bottom: 30px;">
+							<li><b>Let's Connect</b></li>
+							<li><a href="mailto:animeshkrsc7@gmail.com" style="margin-right: 15px; color: #9ca3af; transition: 0.3s;" onmouseover="this.style.color='#10b981'" onmouseout="this.style.color='#9ca3af'"><i class="fa fa-envelope" aria-hidden="true" style="font-size: 24px;"></i></a></li>
+							<li><a href="https://github.com/animeshkr7" target="_blank" style="margin-right: 15px; color: #9ca3af; transition: 0.3s;" onmouseover="this.style.color='#10b981'" onmouseout="this.style.color='#9ca3af'"><i class="fa fa-github" aria-hidden="true" style="font-size: 24px;"></i></a></li>
+							<li><a href="https://linkedin.com/in/animeshkr7" target="_blank" style="color: #9ca3af; transition: 0.3s;" onmouseover="this.style.color='#10b981'" onmouseout="this.style.color='#9ca3af'"><i class="fa fa-linkedin" aria-hidden="true" style="font-size: 24px;"></i></a></li>
+						</ul>
+						<a class="btn-new from-middle animated" href="data/Animesh_Resume.pdf" target="_blank" style="margin-right: 15px;"><i class="fa fa-file-pdf-o"></i> Download Resume</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 text-center" style="display: flex; align-items: center; justify-content: center;">
+                    <div class="right-box-pro wow fadeIn">
+						<img src="data/images/1761555039629.jpg" alt="Animesh Kumar Singh" class="img-fluid floating-avatar">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+	
+    <div id="contact" class="section db">
+        <div class="container">
+            <div class="section-title text-center">
+                <h3>Let's Connect</h3>
+                <p>Reach out to discuss AI consulting, strategy, or enterprise implementations.</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="contact_form">
+                        <div id="message"></div>
+                        <form id="contactForm" name="sentMessage" novalidate="novalidate">
+							<div class="row">
+								<div class="col-md-6">
+									<div class="form-group">
+										<input class="form-control" id="name" type="text" placeholder="Your Name" required="required" data-validation-required-message="Please enter your name.">
+									</div>
+									<div class="form-group">
+										<input class="form-control" id="email" type="email" placeholder="Your Email" required="required" data-validation-required-message="Please enter your email address.">
+									</div>
+									<div class="form-group">
+										<input class="form-control" id="phone" type="tel" placeholder="Your Phone (+91-...)" required="required" data-validation-required-message="Please enter your phone number.">
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<textarea class="form-control" id="message" placeholder="How can I help you scale with AI?" required="required" data-validation-required-message="Please enter a message."></textarea>
+									</div>
+								</div>
+								<div class="clearfix"></div>
+								<div class="col-lg-12 text-center">
+									<div id="success"></div>
+									<button id="sendMessageButton" class="sim-btn btn-new from-middle animated" data-text="Send Message" type="submit" disabled style="opacity: 0.5; cursor: not-allowed;">Send Message</button>
+                                    <p style="color: #10b981; margin-top: 15px; font-weight: bold; font-size: 14px;">(Note: This feature will be enabled soon)</p>
+								</div>
+							</div>
+						</form>
+						<div class="text-center mt-5" style="color: #9ca3af;">
+							<p>Email: <a href="mailto:animeshkrsc7@gmail.com" style="color: #10b981;">animeshkrsc7@gmail.com</a></p>
+							<p>Phone: +91-7667029315</p>
+						</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Modal 1: AI Cold Mail -->
+<div class="modal fade" id="caseStudy1" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">AI Cold Mail Generator</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="padding: 30px;">
+                <h4 style="color: #10b981; margin-bottom: 10px;">The Problem</h4>
+                <p>Manually auditing and generating highly personalized cold emails for recruiters is time-consuming and prone to generic templates, resulting in low conversion rates.</p>
+                
+                <h4 style="color: #10b981; margin-top: 30px; margin-bottom: 10px;">The Architecture</h4>
+                <div class="mermaid" style="background: transparent; padding: 20px; border-radius: 8px; border: 1px solid #374151;">
+                    graph TD
+                    A[User Input] --> B[Data Extraction Model]
+                    B --> C{ChromaDB Vector Store}
+                    C -->|Retrieve Context| D[LLaMA-3 RAG Pipeline]
+                    D --> E[Draft Generation & Formatting]
+                    E --> F[Gmail API Integration]
+                </div>
+                
+                <h4 style="color: #10b981; margin-top: 30px; margin-bottom: 10px;">Failure Analysis & Limitations</h4>
+                <p>The primary edge case occurs during entity extraction if the input text contains heavily obfuscated company names or relies entirely on unstated context. The RAG pipeline was tuned with a fallback mechanism to trigger manual review rather than hallucinating incorrect company details.</p>
+            </div>
+            <div class="modal-footer">
+                <a href="https://github.com/animeshkr7" target="_blank" class="btn btn-primary" style="background-color: #10b981; border: none;"><i class="fa fa-github"></i> View Repository</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 2: Trade Goods Screener -->
+<div class="modal fade" id="caseStudy2" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Trade Goods Screener</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="padding: 30px;">
+                <h4 style="color: #10b981; margin-bottom: 10px;">The Problem</h4>
+                <p>Trade compliance teams spend thousands of hours manually classifying HS-codes and screening against sanctions lists. This process is error-prone and scales poorly with increasing trade volume.</p>
+                
+                <h4 style="color: #10b981; margin-top: 30px; margin-bottom: 10px;">The Architecture</h4>
+                <div class="mermaid" style="background: transparent; padding: 20px; border-radius: 8px; border: 1px solid #374151;">
+                    flowchart LR
+                    RawData(Trade Documents) --> OCR[Text Extraction]
+                    OCR --> Agents[LangGraph Multi-Agent]
+                    Agents --> Claude[Bedrock Claude Opus]
+                    Claude --> Output(Sanctions Risk Score)
+                </div>
+                
+                <h4 style="color: #10b981; margin-top: 30px; margin-bottom: 10px;">Failure Analysis & Limitations</h4>
+                <p>The system experiences degraded performance when OCR fails to accurately parse heavily faded or handwritten invoices. A confidence threshold was implemented to flag low-confidence classifications for human-in-the-loop (HITL) review, maintaining 99.9% compliance accuracy.</p>
+            </div>
+            <div class="modal-footer">
+                <a href="https://github.com/animeshkr7" target="_blank" class="btn btn-primary" style="background-color: #10b981; border: none;"><i class="fa fa-github"></i> View Repository</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <div class="copyrights" style="background-color: #111827; border-top: 1px solid #374151;">
+        <div class="container">
+            <div class="footer-distributed">
+                <div class="footer-left">
+                    <p class="footer-company-name" style="color: #9ca3af;">All Rights Reserved. &copy; 2026 <a href="#" style="color: #fff;">Animesh Kumar Singh</a>
+					</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" id="scroll-to-top" class="dmtop global-radius"><i class="fa fa-angle-up"></i></a>
+
+    <!-- ALL JS FILES -->
+    <script src="js/all.js"></script>
+	<!-- Camera Slider -->
+	<script src="js/jquery.mobile.customized.min.js"></script>
+	<script src="js/jquery.easing.1.3.js"></script> 
+	<script src="js/parallaxie.js"></script>
+	<script src="js/slick.min.js"></script>
+	<script src="js/animated-slider.js"></script>
+	<!-- Contact form JavaScript -->
+    <script src="js/jqBootstrapValidation.js"></script>
+    <script src="js/contact_me.js"></script>
+    <!-- ALL PLUGINS -->
+    <script src="js/custom.js"></script>
+
+    <script>
+        // Dynamic scroll shrinking for hero section
+        window.addEventListener('scroll', function() {
+            var scrollY = window.scrollY;
+            var heroContent = document.getElementById('hero-dynamic-content');
+            
+            if(heroContent) {
+                var maxScroll = window.innerHeight * 0.8;
+                if(scrollY <= maxScroll) {
+                    var scale = 1 - (scrollY / maxScroll) * 0.4; // Shrinks to 60% size
+                    var opacity = 1 - (scrollY / maxScroll) * 1.5;
+                    
+                    if (scale < 0.6) scale = 0.6;
+                    if (opacity < 0) opacity = 0;
+
+                    // Parallax translate to make it appear like it's slowing down
+                    var translateY = scrollY * 0.5; 
+                    
+                    heroContent.style.transform = 'translateY(' + translateY + 'px) scale(' + scale + ')';
+                    heroContent.style.opacity = opacity;
+                }
+            }
+        });
+    </script>
+    <!-- Mermaid.js for Architecture Diagrams -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({startOnLoad:true, theme: 'dark'});</script>
+</body>
+</html>
