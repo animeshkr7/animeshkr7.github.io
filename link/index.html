@@ -3,87 +3,477 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="0; url=http://localhost:8001/link">
-    <title>Redirecting to Job Link Service...</title>
-    <script>
-        // Automatic JavaScript Redirect
-        window.location.href = "http://localhost:8001/link";
-    </script>
+    <title>Save Career Job Link | Career Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --secondary: #10B981;
             --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
             --glass-bg: rgba(255, 255, 255, 0.05);
             --glass-border: rgba(255, 255, 255, 0.1);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --primary: #4F46E5;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            font-family: 'Inter', sans-serif;
             background: var(--bg-gradient);
             color: var(--text-main);
-            height: 100vh;
-            margin: 0;
+            min-height: 100vh;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 1rem;
+            padding: 2rem 1rem;
         }
 
-        .card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            padding: 2.5rem;
-            max-width: 480px;
+        .container {
+            max-width: 1000px;
             width: 100%;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
         }
 
-        h1 {
-            font-size: 1.6rem;
-            margin-bottom: 0.8rem;
+        header {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--text-main);
+        }
+
+        .badge-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(79, 70, 229, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #818cf8;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
             background: linear-gradient(to right, #60a5fa, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
         }
 
-        p {
+        header p {
             color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-            line-height: 1.5;
+            font-size: 1.1rem;
         }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: var(--primary);
-            color: white;
-            padding: 0.8rem 1.5rem;
-            border-radius: 8px;
-            text-decoration: none;
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-panel h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
             font-weight: 600;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            outline: none;
             transition: all 0.3s ease;
         }
 
-        .btn:hover {
-            background: #4338CA;
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        button:hover {
+            background: var(--primary-hover);
             transform: translateY(-2px);
         }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+
+        .results-container {
+            margin-top: 2rem;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        th {
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+
+        tr {
+            transition: background 0.3s ease;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-applied { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .status-pending { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .status-rejected { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+        .action-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btns button {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+        }
+
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-success { background: var(--secondary); }
+        .toast-error { background: var(--danger); }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h1>Redirecting to Job Link Service</h1>
-        <p>If you are not automatically redirected, please click the button below to open the Job Link service.</p>
-        <a href="http://localhost:8001/link" class="btn">
-            Open /link Service (localhost:8001) &rarr;
-        </a>
+    <div class="container">
+        <header>
+            <div class="header-actions">
+                <a href="/" class="nav-link">&larr; Back to Homepage</a>
+                <span class="badge-date" id="currentDateBadge">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    Today: <strong id="todayStr">--</strong>
+                </span>
+            </div>
+            <h1>Save Career Page Job Link</h1>
+            <p>Store career portal job links automatically in Supabase with today's date</p>
+        </header>
+
+        <main>
+            <!-- Submit Link Section -->
+            <section class="glass-panel" id="submit-section">
+                <h2>Submit Job Link</h2>
+                <form id="link-form">
+                    <div class="form-group">
+                        <label for="careerUrlInput">Career Page Job Link URL</label>
+                        <input type="url" id="careerUrlInput" placeholder="https://careers.company.com/jobs/detail/12345" required>
+                    </div>
+
+                    <div class="flex-row">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="customDateInput">Date (DD-MM-YY) <small style="color:var(--text-muted);">(Leave empty to use current date)</small></label>
+                            <input type="text" id="customDateInput" placeholder="Auto-fills current date" pattern="|\d{2}-\d{2}-\d{2}">
+                        </div>
+
+                        <div class="form-group" style="flex: 1;">
+                            <label for="linkStatusInput">Status</label>
+                            <select id="linkStatusInput">
+                                <option value="Pending" selected>Pending</option>
+                                <option value="Applied">Applied</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="saveLinkBtn">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Save Career Link
+                    </button>
+                </form>
+            </section>
+
+            <!-- Today's Saved Links Section -->
+            <section class="glass-panel" id="saved-section" style="margin-top: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2>Saved Links for Today (<span id="tableDateStr">--</span>)</h2>
+                    <button class="btn-secondary" id="refreshBtn" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        Refresh
+                    </button>
+                </div>
+
+                <div class="results-container" id="savedResultsContainer" style="display: none;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Career Job URL</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="savedTableBody">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <p id="noSavedMsg" style="display: none; margin-top: 1rem; color: var(--text-muted);">No career links saved yet for today.</p>
+            </section>
+        </main>
     </div>
+
+    <!-- Toast Notification -->
+    <div id="toast">Message here</div>
+
+    <script>
+        const API_BASE_URL = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost'
+            ? 'http://127.0.0.1:8000'
+            : 'https://email-creator-api-1.onrender.com';
+
+        function getTodayDDMMYY() {
+            const now = new Date();
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const yy = String(now.getFullYear()).slice(-2);
+            return `${dd}-${mm}-${yy}`;
+        }
+
+        const todayStr = getTodayDDMMYY();
+        document.getElementById('todayStr').textContent = todayStr;
+        document.getElementById('tableDateStr').textContent = todayStr;
+
+        const linkForm = document.getElementById('link-form');
+        const saveLinkBtn = document.getElementById('saveLinkBtn');
+        const savedResultsContainer = document.getElementById('savedResultsContainer');
+        const savedTableBody = document.getElementById('savedTableBody');
+        const noSavedMsg = document.getElementById('noSavedMsg');
+        const toast = document.getElementById('toast');
+
+        function showToast(message, type = 'success') {
+            toast.textContent = message;
+            toast.className = '';
+            toast.classList.add(`toast-${type}`, 'show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function getStatusClass(status) {
+            const s = (status || '').toLowerCase();
+            if (s === 'applied') return 'status-applied';
+            if (s === 'rejected') return 'status-rejected';
+            return 'status-pending';
+        }
+
+        async function fetchSavedLinks(dateQuery = todayStr) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/fetch_by_date?date=${dateQuery}&table=job_url`);
+                const result = await response.json();
+
+                savedTableBody.innerHTML = '';
+                if (response.ok && result.data && result.data.length > 0) {
+                    savedResultsContainer.style.display = 'block';
+                    noSavedMsg.style.display = 'none';
+
+                    result.data.forEach(item => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>${item.id}</td>
+                            <td style="max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                <a href="${item.url}" target="_blank" style="color: var(--primary); text-decoration: none;">${item.url}</a>
+                            </td>
+                            <td>${item.date}</td>
+                            <td><span class="status-badge ${getStatusClass(item.status)}">${item.status}</span></td>
+                            <td class="action-btns">
+                                <button class="btn-danger" onclick="deleteLink(${item.id})">Delete</button>
+                            </td>
+                        `;
+                        savedTableBody.appendChild(tr);
+                    });
+                } else {
+                    savedResultsContainer.style.display = 'none';
+                    noSavedMsg.style.display = 'block';
+                }
+            } catch (err) {
+                console.error("Error fetching saved links:", err);
+            }
+        }
+
+        linkForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const url = document.getElementById('careerUrlInput').value.trim();
+            const date = document.getElementById('customDateInput').value.trim() || todayStr;
+            const status = document.getElementById('linkStatusInput').value;
+
+            saveLinkBtn.disabled = true;
+            saveLinkBtn.style.opacity = '0.7';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/link`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url, date, status })
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                    showToast(`Saved career link for ${result.saved_date || date}!`);
+                    linkForm.reset();
+                    fetchSavedLinks(date);
+                } else {
+                    showToast(result.detail || 'Error saving link', 'error');
+                }
+            } catch (err) {
+                showToast('Network error saving link', 'error');
+                console.error(err);
+            } finally {
+                saveLinkBtn.disabled = false;
+                saveLinkBtn.style.opacity = '1';
+            }
+        });
+
+        async function deleteLink(id) {
+            if (!confirm(`Delete record #${id}?`)) return;
+            try {
+                const response = await fetch(`${API_BASE_URL}/delete_record/${id}?table=job_url`, { method: 'DELETE' });
+                if (response.ok) {
+                    showToast('Record deleted');
+                    fetchSavedLinks(todayStr);
+                } else {
+                    const res = await response.json();
+                    showToast(res.detail || 'Error deleting', 'error');
+                }
+            } catch (err) {
+                showToast('Network error deleting record', 'error');
+            }
+        }
+
+        document.getElementById('refreshBtn').addEventListener('click', () => fetchSavedLinks(todayStr));
+
+        // Initial load
+        fetchSavedLinks(todayStr);
+    </script>
 </body>
 </html>
